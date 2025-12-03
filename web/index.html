@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratory Work 11 - Drawing Graphics and Handling Images</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🎨 Laboratory Work 11</h1>
+        <p>Drawing Graphics and Handling Images (GDI+ Web Version)</p>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="task1">Task 1: Basic Shapes</button>
+        <button class="tab-btn" data-tab="task2">Task 2: Interactive Drawing</button>
+        <button class="tab-btn" data-tab="task3">Task 3: Pattern Generator</button>
+        <button class="tab-btn" data-tab="task4">Task 4: Image Processing</button>
+    </nav>
+
+    <!-- TASK 1: Basic Shape Drawing Application -->
+    <section id="task1" class="task-section active">
+        <div class="task-header">
+            <h2>Task 1: Basic Shape Drawing Application</h2>
+            <p>Demonstrates fundamental shape drawing capabilities using Graphics class methods</p>
+        </div>
+        <div class="task-content">
+            <div class="canvas-container">
+                <canvas id="canvas1" width="600" height="400"></canvas>
+            </div>
+            <div class="controls">
+                <h3>Shape Controls</h3>
+                <button onclick="drawRedLine()">🔴 Draw Red Line</button>
+                <button onclick="drawBlueRectangle()">🔵 Draw Blue Rectangle</button>
+                <button onclick="drawGreenEllipse()">🟢 Draw Green Ellipse</button>
+                <button onclick="drawYellowFilledRect()">🟡 Filled Yellow Rect</button>
+                <button onclick="drawPurpleFilledEllipse()">🟣 Filled Purple Ellipse</button>
+                <hr>
+                <button onclick="drawAllShapes()" class="btn-primary">✨ Draw All Shapes</button>
+                <button onclick="clearCanvas1()" class="btn-danger">🗑️ Clear Canvas</button>
+                <hr>
+                <div class="info-box">
+                    <h4>GDI+ Methods Used:</h4>
+                    <code>DrawLine(Pen, x1, y1, x2, y2)</code><br>
+                    <code>DrawRectangle(Pen, x, y, w, h)</code><br>
+                    <code>DrawEllipse(Pen, x, y, w, h)</code><br>
+                    <code>FillRectangle(Brush, x, y, w, h)</code><br>
+                    <code>FillEllipse(Brush, x, y, w, h)</code><br>
+                    <code>DrawString(text, Font, Brush, x, y)</code>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASK 2: Interactive Color Selection and Drawing Tool -->
+    <section id="task2" class="task-section">
+        <div class="task-header">
+            <h2>Task 2: Interactive Color Selection and Drawing Tool</h2>
+            <p>Interactive drawing application with color selection and multiple drawing tools</p>
+        </div>
+        <div class="task-content">
+            <div class="canvas-container">
+                <canvas id="canvas2" width="500" height="500"></canvas>
+            </div>
+            <div class="controls">
+                <h3>Drawing Controls</h3>
+                
+                <div class="control-group">
+                    <label>Selected Color:</label>
+                    <div class="color-picker-row">
+                        <div id="colorPreview" class="color-preview"></div>
+                        <input type="color" id="colorPicker" value="#000000">
+                        <button onclick="openColorDialog()">Choose Color</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label>Drawing Tool:</label>
+                    <select id="drawingTool">
+                        <option value="freehand">Freehand</option>
+                        <option value="line">Line</option>
+                        <option value="rectangle">Rectangle</option>
+                        <option value="ellipse">Ellipse</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Brush Size: <span id="brushSizeValue">3</span></label>
+                    <input type="range" id="brushSize" min="1" max="10" value="3">
+                </div>
+
+                <hr>
+                <h3>File Operations</h3>
+                <button onclick="saveDrawing()" class="btn-success">💾 Save Drawing (PNG)</button>
+                <button onclick="document.getElementById('loadImage').click()" class="btn-info">📂 Load Image</button>
+                <input type="file" id="loadImage" accept="image/*" style="display:none">
+                <button onclick="clearCanvas2()" class="btn-danger">🗑️ Clear Canvas</button>
+
+                <div class="info-box">
+                    <h4>Mouse Events:</h4>
+                    <code>MouseDown</code> - Start drawing<br>
+                    <code>MouseMove</code> - Continue drawing<br>
+                    <code>MouseUp</code> - Finish drawing
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASK 3: Geometric Pattern Generator -->
+    <section id="task3" class="task-section">
+        <div class="task-header">
+            <h2>Task 3: Geometric Pattern Generator</h2>
+            <p>Generates various geometric patterns programmatically</p>
+        </div>
+        <div class="task-content">
+            <div class="canvas-container">
+                <canvas id="canvas3" width="500" height="500"></canvas>
+            </div>
+            <div class="controls">
+                <h3>Pattern Controls</h3>
+                
+                <div class="control-group">
+                    <label>Pattern Type:</label>
+                    <select id="patternType">
+                        <option value="concentric">Concentric Circles</option>
+                        <option value="checkerboard">Checkerboard</option>
+                        <option value="diagonal">Diagonal Lines</option>
+                        <option value="spiral">Spiral Pattern</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Density/Complexity: <span id="complexityValue">10</span></label>
+                    <input type="range" id="complexity" min="3" max="50" value="10">
+                </div>
+
+                <div class="control-group">
+                    <label>Primary Color:</label>
+                    <input type="color" id="primaryColor" value="#0066cc">
+                </div>
+
+                <div class="control-group">
+                    <label>Secondary Color:</label>
+                    <input type="color" id="secondaryColor" value="#ffffff">
+                </div>
+
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="randomColors"> Use Random Colors
+                    </label>
+                </div>
+
+                <hr>
+                <button onclick="generatePattern()" class="btn-primary btn-large">🎨 Generate Pattern</button>
+                
+                <div class="info-box">
+                    <h4>Generation Time:</h4>
+                    <span id="generationTime" class="time-display">0 ms</span>
+                </div>
+
+                <div class="info-box">
+                    <h4>Pattern Formulas:</h4>
+                    <small>
+                        <b>Spiral:</b> r = a + b × θ<br>
+                        x = center + r × cos(θ)<br>
+                        y = center + r × sin(θ)
+                    </small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASK 4: Image Processing and Effects Application -->
+    <section id="task4" class="task-section">
+        <div class="task-header">
+            <h2>Task 4: Image Processing and Effects Application</h2>
+            <p>Apply various effects to loaded images with real-time preview</p>
+        </div>
+        <div class="task-content task4-layout">
+            <div class="image-panels">
+                <div class="image-panel">
+                    <h3>Original Image</h3>
+                    <canvas id="canvas4original" width="350" height="350"></canvas>
+                </div>
+                <div class="image-panel">
+                    <h3>Processed Image</h3>
+                    <canvas id="canvas4processed" width="350" height="350"></canvas>
+                </div>
+            </div>
+            <div class="controls controls-wide">
+                <div class="controls-row">
+                    <div class="control-section">
+                        <h3>File Operations</h3>
+                        <button onclick="document.getElementById('loadImage4').click()" class="btn-info">📂 Load Image</button>
+                        <input type="file" id="loadImage4" accept="image/*" style="display:none">
+                        <button onclick="saveProcessedImage()" class="btn-success">💾 Save Processed</button>
+                        <button onclick="resetToOriginal()" class="btn-warning">↩️ Reset to Original</button>
+                    </div>
+                    <div class="control-section">
+                        <h3>Image Effects</h3>
+                        <button onclick="applyGrayscale()">⬜ Grayscale</button>
+                        <button onclick="applyInvert()">🔄 Invert Colors</button>
+                        <button onclick="applyEdgeDetection()">📐 Edge Detection</button>
+                    </div>
+                    <div class="control-section">
+                        <h3>Brightness Adjustment</h3>
+                        <button onclick="adjustBrightness(-64)">➖ Brightness -50%</button>
+                        <button onclick="adjustBrightness(64)">➕ Brightness +50%</button>
+                        <div class="control-group">
+                            <label>Real-time: <span id="brightnessValue">0</span></label>
+                            <input type="range" id="brightnessSlider" min="-128" max="128" value="0">
+                        </div>
+                    </div>
+                    <div class="control-section">
+                        <h3>Image Information</h3>
+                        <div id="imageInfo" class="info-display">
+                            No image loaded
+                        </div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <label>
+                        <input type="checkbox" id="fitToScreen" checked> Fit image to display area
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Laboratory Work 11 - GDI+ Graphics (Web Version) | Windows Forms Concepts Demonstration</p>
+        <p>Key Components: Graphics Class, Pen, Brush, Bitmap, Color, Coordinate System (0,0 at top-left)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
